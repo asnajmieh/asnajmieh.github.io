@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes bar-grow-loop {
+  0% {
+    transform: scaleY(0);
+  }
+  28% {
+    transform: scaleY(1);
+  }
+  78% {
+    transform: scaleY(1);
+  }
+  92%,
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+.animate-bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow-loop 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
